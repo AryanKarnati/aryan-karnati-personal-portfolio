@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aryan Karnati</title>
+<meta name="description" content="Computer engineering student at McMaster University and firmware engineering intern at AMD.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121416'/%3E%3Ctext x='16' y='21.5' font-family='sans-serif' font-size='14' font-weight='600' text-anchor='middle' fill='%23e8eaeb'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="board" aria-hidden="true"><canvas id="traces"></canvas><canvas id="torch"></canvas></div>
+<header class="wrap">
+  <a href="#top" aria-label="Back to top">AK</a>
+  <nav aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <canvas id="chip" role="img" aria-label="Point cloud of a microchip on a circuit board, drawn as if by a laser scanner"></canvas>
+  <div class="wrap">
+    <h1>Aryan Karnati</h1>
+    <p>Computer engineering student at McMaster University. Firmware engineering intern at AMD.</p>
+  </div>
+</section>
+
+<section id="experience" class="exp">
+  <div class="stage wrap">
+    <div class="bar">
+      <h2>Experience</h2>
+      <div class="tabs" id="tabs" hidden><button>AMD</button><button>Formula Electric</button><button>IGM Financial</button></div>
+    </div>
+    <canvas id="morph" role="img" aria-label="Point cloud that re-forms for each job: a graphics card, a formula race car, then server racks"></canvas>
+    <div class="jobs">
+    <article>
+      <div><h3>AMD</h3><p class="date">May 2026 – present<br>Markham, ON</p></div>
+      <div>
+        <p class="lead">Firmware Engineering Intern</p>
+        <ul>
+          <li>Developed content protection features in C for Windows kernel-mode drivers supporting next-generation ASICs, validated through post-silicon testing.</li>
+          <li>Integrated security certificates into APU and GPU firmware to enable enforced hardware protection.</li>
+          <li>Isolated regressions during ASIC bring-up through hardware and software debugging.</li>
+          <li>Built AI agent workflows to triage issues, debug driver changes and automate repetitive work.</li>
+          <li>Shipped 20+ fixes for memory and security vulnerabilities.</li>
+        </ul>
+      </div>
+    </article>
+    <article>
+      <div><h3>McMaster Formula Electric</h3><p class="date">September 2024 – present<br>Hamilton, ON</p></div>
+      <div>
+        <p class="lead">High Voltage Electronics Engineer</p>
+        <ul>
+          <li>Developed a prototype analog multiplexer PCB that reads the team's temperature sensor data.</li>
+          <li>Programmed an STM32 in C to poll that data 50,000 times per second.</li>
+          <li>Designed schematics and PCB layout in Altium Designer with components rated for 400&nbsp;V.</li>
+        </ul>
+      </div>
+    </article>
+    <article>
+      <div><h3>IGM Financial</h3><p class="date">May – August 2025<br>Toronto, ON</p></div>
+      <div>
+        <p class="lead">Software Quality Management Intern</p>
+        <ul><li>Ran performance tests on company websites with NeoLoad to verify reliability under heavy traffic.</li></ul>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects">
+  <div class="wrap"><h2>Projects</h2></div>
+
+  <article class="project">
+    <div class="wrap frame">
+    <div class="words">
+      <h3>Spatial mapping LIDAR system</h3>
+      <p class="date">January – April 2025</p>
+      <p class="lead">One distance sensor, turned by a stepper motor, measures a room slice by slice. This is a simulated room. Drag to look around it.</p>
+      <ul>
+        <li>Wrote custom C firmware to run the motor, trigger the VL53L1X time-of-flight sensor and coordinate the scan.</li>
+        <li>Built the I2C and UART routines, with hand-tuned delays and buffer management.</li>
+        <li>Debugged signal integrity and timing with an oscilloscope, a multimeter and UART logs.</li>
+      </ul>
+      <p><a href="https://github.com/AryanKarnati/Spatial-Mapping-LIDAR-System">View the code on GitHub</a></p>
+      <button id="rescan">Scan again</button>
+    </div>
+    <div class="view">
+      <canvas id="scan" role="img" aria-label="Simulated 3D room scan building up point by point"></canvas>
+      
+    </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="wrap frame">
+    <div class="words">
+      <h3>FPGA image decoder</h3>
+      <p class="date">September – December 2025</p>
+      <p class="lead">Hardware that turns a compressed, JPEG-style image back into a picture and shows it on a monitor. Your browser is running the same five steps on a small test picture.</p>
+      <ul>
+        <li>Designed the full decoding pipeline in SystemVerilog for a DE2-115 FPGA board.</li>
+        <li>Shared a fixed set of multipliers across every module, reaching 88% clock cycle utilization.</li>
+        <li>Built a multi-cycle multiply-accumulate engine for the inverse DCT, buffered in embedded RAM.</li>
+        <li>Verified multiplier operation and memory timing through waveform analysis in ModelSim.</li>
+      </ul>
+      <button id="again">Decode again</button>
+    </div>
+    <div class="view">
+      <canvas id="decode" role="img" aria-label="A picture being decoded: spikes of frequency data turn into three image layers, which merge into the finished picture"></canvas>
+      <div class="tabs steps" id="stages"><button>Lossless decoding</button><button>Requantization</button><button>Inverse DCT</button><button>Chroma upsampling</button><button>RGB conversion</button></div>
+    </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="wrap frame">
+    <div class="words">
+      <h3>Protocol emulator ASIC</h3>
+      <p class="date">November 2026 – present</p>
+      <p class="lead">Polyglot, a chip that learns a new hardware protocol by loading a new program. Pick one: the memory shows its real machine code, and the pins replay signals from the chip's simulator, slowed down.</p>
+      <ul>
+        <li>Three engines that run Raspberry Pi RP2040 PIO programs unchanged, targeting 60&nbsp;MHz on IHP 130&nbsp;nm.</li>
+        <li>Matched an independent model cycle for cycle over about 108 million random test cycles, with no mismatches.</li>
+        <li>Checked with formal proofs, protocol tests and deliberately planted bugs.</li>
+        <li>Directed a team of AI agents that wrote the design and its tests separately, so each checks the other.</li>
+      </ul>
+      <p>Being built for the Jane Street × Tiny Tapeout competition, due January 2027. <a href="https://github.com/AryanKarnati/protocol-emulator-asic">View the code on GitHub</a></p>
+    </div>
+    <div class="view">
+      <canvas id="poly" role="img" aria-label="A chip loading a program into its memory and sending the matching protocol signals out of its pins"></canvas>
+      <div class="tabs steps" id="progs"></div>
+    </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="wrap frame">
+    <div class="words">
+      <h3>AI analog chip factory</h3>
+      <p class="date">November 2026 – present, work in progress</p>
+      <p class="lead">An autonomous factory of AI agents, being built to design and test a fully analog, clockless chip with a pretrained AI model embedded in its silicon.</p>
+      <ul>
+        <li><b>The chip:</b> designed to keep every weight on the chip and compute inside the memory, with no need for HBM or other external memory.</li>
+        <li><b>The goal:</b> far faster AI inference, with a design target of 20,000 tokens per second on Llama 3.1 8B.</li>
+        <li><b>The factory:</b> 65 linked tasks take a trained model to finished chip layout files, with up to ten agents working in parallel.</li>
+        <li><b>The testing:</b> a separate AI checker writes each test before the work starts and hides part of it from the maker.</li>
+      </ul>
+      <p>The first full trial, on a much smaller model, is in its early stages. The animation is a simulated run of the real task graph.</p>
+      <button id="rerun">Run again</button>
+    </div>
+    <div class="view">
+      <canvas id="factory" role="img" aria-label="Sixty-five linked tasks lighting up from left to right as AI agents finish them, filling in a chip at the end"></canvas>
+      <p class="hud" id="hud"></p>
+    </div>
+    </div>
+  </article>
+</section>
+
+<section id="skills" class="skills">
+  <div class="wrap"><h2>Skills</h2></div>
+  <canvas id="wafer" role="img" aria-label="A silicon wafer. One chip at a time lifts off and its dots spell out a skill."></canvas>
+  <div class="wrap groups" id="groups">
+    <div><h3>Languages</h3><ul><li><button>C</button></li><li><button>C++</button></li><li><button>Python</button></li><li><button>Java</button></li><li><button>SystemVerilog</button></li><li><button>Verilog</button></li><li><button>VHDL</button></li><li><button>ARM Assembly</button></li><li><button>Perl</button></li><li><button>TCL</button></li><li><button>Bash</button></li><li><button>MATLAB</button></li></ul></div>
+    <div><h3>Hardware design</h3><ul><li><button>RTL design</button></li><li><button>UVM</button></li><li><button>FPGA programming</button></li><li><button>Static timing analysis</button></li><li><button>CMOS transistor design</button></li><li><button>PCB design</button></li></ul></div>
+    <div><h3>Tools</h3><ul><li><button>Altium Designer</button></li><li><button>Altera Quartus</button></li><li><button>ModelSim</button></li><li><button>Cadence PSpice</button></li><li><button>LTSpice</button></li><li><button>Git</button></li><li><button>Linux</button></li><li><button>VS Code</button></li><li><button>Microsoft Office</button></li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap contact rule">
+    <div>
+      <h2>Contact</h2>
+      <p class="mail"><a href="mailto:karnatia@mcmaster.ca">karnatia@mcmaster.ca</a></p>
+      <p class="links"><a href="https://www.linkedin.com/in/aryankarnati/">LinkedIn</a><a href="https://github.com/AryanKarnati">GitHub</a><a href="assets/Aryan_Karnati_Resume.pdf">Résumé</a></p>
+    </div>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
